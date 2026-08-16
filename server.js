@@ -8,7 +8,7 @@ const csvDownloadRouter = require('./backend/routers/csvDownload.router.js');
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 
 const page404Path = path.join(__dirname, '404.html');
 const page500Path = path.join(__dirname, 'error.html');
