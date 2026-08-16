@@ -516,10 +516,17 @@ app.post('/api/auth/signup', (req, res) => {
   if (!email || !password) {
     return res.status(400).json({ error: 'Email and password required' });
   }
-  if (users[email]) {
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ error: 'Invalid fields type' });
+  }
+  const cleanEmail = email.trim().toLowerCase();
+  if (cleanEmail === '__proto__' || cleanEmail === 'constructor') {
+    return res.status(400).json({ error: 'Invalid email username' });
+  }
+  if (users[cleanEmail]) {
     return res.status(400).json({ error: 'User already exists' });
   }
-  users[email] = { email, password };
+  users[cleanEmail] = { email: cleanEmail, password };
   res.json({ success: true, message: 'Account created successfully' });
 });
 
